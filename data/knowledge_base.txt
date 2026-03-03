@@ -1,0 +1,33 @@
+Retrieval-augmented generation (RAG) is a technique that combines information retrieval with text generation.
+Instead of asking a language model to answer questions from its internal parameters alone, RAG explicitly looks up
+relevant documents from an external knowledge base and feeds them into the model as additional context.
+
+Classic RAG systems rely on three main components: a document store, a retriever, and a generator.
+The document store contains chunks of text, often pre-processed from larger documents.
+The retriever takes a query and returns a small set of relevant chunks.
+The generator, typically a large language model, conditions on both the query and the retrieved chunks
+to produce a grounded answer.
+
+There are many ways to build a retriever.
+Sparse retrievers, such as BM25, use keyword matching and term frequency statistics.
+Dense retrievers encode text into continuous vector embeddings and search for nearest neighbors in that space.
+Hybrid retrievers combine both sparse and dense signals to get the best of both worlds.
+
+Chunking strategy is critical for good RAG performance.
+If chunks are too small, the retriever may lose important context.
+If chunks are too large, the model may be forced to read irrelevant information.
+Overlapping sliding windows are a common compromise, where each chunk shares some tokens with its neighbors.
+
+Evaluation of RAG systems should look at both answer quality and retrieval quality.
+Traditional NLP metrics such as ROUGE and BLEU compare system outputs to reference answers at the token level.
+However, they can be insensitive to paraphrases or changes in word order.
+
+Modern evaluation approaches use large language models as judges.
+Libraries such as Ragas and DeepEval implement metrics that consider answer correctness, faithfulness to the context,
+and how relevant the retrieved documents are to the question.
+These metrics can better capture semantic quality but also depend on the reliability and cost of the underlying judge model.
+
+In practice, building a good RAG system is an iterative process.
+You start with a simple baseline, measure its performance, and then gradually improve retrieval, prompt design,
+and generation models while verifying that your changes actually move the evaluation metrics in the desired direction.
+

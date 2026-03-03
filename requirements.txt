@@ -1,0 +1,15 @@
+langchain
+langchain-community
+langchain-openai
+langchain-text-splitters
+openai
+faiss-cpu
+sentence-transformers
+ragas
+deepeval
+datasets
+evaluate
+rouge-score
+sacrebleu
+tqdm
+rank-bm25
